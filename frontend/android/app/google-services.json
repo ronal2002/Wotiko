@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "523470740252",
+    "project_id": "wotiko",
+    "storage_bucket": "wotiko.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:523470740252:android:032cef363bf57775a5f8d9",
+        "android_client_info": {
+          "package_name": "com.example.frontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBgD-PAc1MSnS5AXgzPultiMbyh2m3Gas4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
