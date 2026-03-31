@@ -10,6 +10,7 @@ class ApiService {
   Map<String, String> get _headers => {
     'Content-Type': 'application/json',
     'Accept':       'application/json',
+    'x-api-key':    AppConstants.apiKey,
   };
 
   // ── Park a car ────────────────────────────────────────────
@@ -44,10 +45,7 @@ class ApiService {
   }
 
   // ── Check if phone has an active parked car ───────────────
-  // Normalizes both stored and input phone to last 10 digits
-  // so +91 9876543210 == 9876543210 == 919876543210
   Future<bool> hasActiveCarForPhone(String phone) async {
-    // Strip everything except digits, keep last 10
     String normalize(String p) {
       final digits = p.replaceAll(RegExp(r'[^0-9]'), '');
       return digits.length > 10
@@ -59,14 +57,12 @@ class ApiService {
     final inputNorm = normalize(phone);
 
     try {
-      // Fetch all cars directly
       final res = await http.get(
         Uri.parse('$_base/api/parking/all'),
         headers: _headers,
       ).timeout(const Duration(seconds: 30));
 
       final body = jsonDecode(res.body);
-
       if (body['success'] == true) {
         final list = body['data'] as List;
         for (final d in list) {
@@ -81,7 +77,6 @@ class ApiService {
     } catch (e) {
       // if API fails, allow parking
     }
-
     return false;
   }
 

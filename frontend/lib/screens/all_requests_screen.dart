@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../models/parking_model.dart';
 import '../services/api_service.dart';
 import 'car_details_screen.dart';
-import 'home_screen.dart' show WotikoPlate;
 
 class AllRequestsScreen extends StatefulWidget {
   const AllRequestsScreen({super.key});
